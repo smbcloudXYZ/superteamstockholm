@@ -1,0 +1,120 @@
+---
+import { getEntry } from 'astro:content'
+import { render } from 'astro:content'
+import { Image } from 'astro:assets'
+
+const aboutEntry = await getEntry('about', 'about')
+// Check if there is actual content (excluding comments)
+const hasContent = aboutEntry?.body
+  ? aboutEntry.body.replace(/<!--[\s\S]*?-->/g, '').trim().length > 0
+  : false
+const { Content } = hasContent && aboutEntry ? await render(aboutEntry) : { Content: null }
+---
+
+{
+  hasContent && Content && (
+    <div class="about prose">
+      <div class="app-header">
+        <Image
+          src="/images/1f3f5-fe0f.png"
+          alt="SuperTeam Stockholm App Icon"
+          width="120"
+          height="120"
+          class="app-icon"
+        />
+      </div>
+      <Content />
+      <div id="join-us" class="download-badges">
+        <h2>Join Us</h2>
+        <div class="badge-container">
+          <a
+            href="https://t.me/+H5UTU3562KoyYTA8"
+            target="_blank"
+            class="store-badge"
+            aria-label="Join our Telegram channel"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"
+              alt="Join our Telegram channel"
+              class="badge-image"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .about:not(:empty) {
+    margin-bottom: 1.25rem;
+  }
+
+  .app-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .app-icon {
+    border-radius: 22%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .download-badges {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+    text-align: center;
+    scroll-margin-top: 2rem;
+  }
+
+  .download-badges h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .badge-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .store-badge {
+    display: inline-block;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .store-badge:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+
+  .badge-image {
+    height: 50px;
+    width: auto;
+    display: block;
+  }
+
+  .coming-soon {
+    font-size: 0.9rem;
+    color: var(--text-secondary, #6b7280);
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .badge-container {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .badge-image {
+      height: 45px;
+    }
+  }
+</style>

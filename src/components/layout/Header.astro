@@ -1,0 +1,98 @@
+---
+import { SITE } from '@/config'
+import ThemeToggle from '@/components/ui/ThemeToggle.astro'
+---
+
+<header>
+  <nav>
+    <div class="logo-container">
+      {SITE.favicon && <img src="/favicon.svg" alt="favicon" class="favicon" />}
+      <a href="/">{SITE.title}</a>
+    </div>
+    <div class="header-right">
+      <a href="/#join-us" class="download-link">Join Us</a>
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>
+<style>
+  header {
+    margin: 0 0 1.75rem 0;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  header a {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    text-decoration: none;
+    min-width: 3rem;
+    display: inline-block;
+  }
+
+  .logo-container {
+    position: relative;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .download-link {
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+  }
+
+  .download-link:hover {
+    background-color: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .download-link:active {
+    transform: translateY(0);
+  }
+
+  .favicon {
+    position: absolute;
+    width: 1.125rem;
+    height: 1.125rem;
+    bottom: calc(100% + 3.5rem);
+    left: 0;
+  }
+
+  @media (max-width: 480px) {
+    nav {
+      justify-content: center;
+    }
+
+    .logo-container {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-right {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .download-link {
+      font-size: 0.9rem;
+      padding: 0.45rem 0.85rem;
+    }
+  }
+</style>
